@@ -1,0 +1,186 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancer Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: darkcyan;
+      color: white;
+    }
+    input {
+      padding: 10px;
+      width: 200px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      background-color: #fff;
+      color: darkcyan;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e0e0e0;
+    }
+    .prediction {
+      margin-top: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Cancer Prediction</h2>
+  <form method="POST" action="/predict">
+    <input type="number" name="radius_mean" placeholder="Radius Mean" required><br>
+    <input type="number" name="texture_mean" placeholder="Texture Mean" required><br>
+    <input type="number" name="perimeter_mean" placeholder="Perimeter Mean" required><br>
+    <input type="number" name="area_mean" placeholder="Area Mean" required><br>
+    <input type="number" name="smoothness_mean" placeholder="Smoothness Mean" required><br>
+    <input type="number" name="compactness_mean" placeholder="Compactness Mean" required><br>
+    <input type="number" name="concavity_mean" placeholder="Concavity Mean" required><br>
+    <input type="number" name="concave_points_mean" placeholder="Concave Points Mean" required><br>
+    <input type="number" name="symmetry_mean" placeholder="Symmetry Mean" required><br>
+    <input type="number" name="fractal_dimension_mean" placeholder="Fractal_dimension_mean" required><br>
+    <input type="number" name="radius_se" placeholder="Radius_se" required><br>
+    <input type="number" name="texture_se" placeholder="Texture_se" required><br>
+    <input type="number" name="perimeter_se" placeholder="perimeter_se" required><br>
+    <input type="number" name="area_se" placeholder="Area_se" required><br>
+    <input type="number" name="smoothness_se" placeholder="Smoothness_se" required><br>
+    <input type="number" name="compactness_se" placeholder="Compactness_se" required><br>
+    <input type="number" name="concavity_se" placeholder="Concavity_se" required><br>
+    <input type="number" name="concave_points_se" placeholder="concave_points_se" required><br>
+    <input type="number" name="symmetry_se" placeholder="Symmetry_se" required><br>
+    <input type="number" name="fractal_dimension_se" placeholder="Fractal_dimension_se" required><br>
+    <input type="number" name="radius_worst" placeholder="Radius Worst" required><br>
+    <input type="number" name="texture_worst" placeholder="Texture Worst" required><br>
+    <input type="number" name="perimeter_worst" placeholder="Perimeter Worst" required><br>
+    <input type="number" name="area_worst" placeholder="Area Worst" required><br>
+    <input type="number" name="smoothness_worst" placeholder="Smoothness Worst" required><br>
+    <input type="number" name="compactness_worst" placeholder="Compactness Worst" required><br>
+    <input type="number" name="concavity_worst" placeholder="Concavity Worst" required><br>
+    <input type="number" name="concave_points_worst" placeholder="Concave Points Worst" required><br>
+    <input type="number" name="symmetry_worst" placeholder="Symmetry Worst" required><br>
+    <input type="number" name="fractal_dimension_worst" placeholder="Fractal Dimension Worst" required><br>
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if prediction %}
+    <p class="prediction">{{ prediction }}</p>
+  {% endif %}
+</body>
+</html> -->
+
+
+
+  <!-- Use this version only if you want a more visually structured layout -->
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cancer Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0a9396;
+      color: white;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background-color: #005f73;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    form input {
+      width: 90%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    form button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      background-color: #94d2bd;
+      color: #003844;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    form button:hover {
+      background-color: #e9d8a6;
+    }
+
+    .prediction {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: yellow;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Cancer Prediction</h2>
+    <form method="POST" action="/predict">
+      {% for field in [
+        'radius_mean', 'texture_mean', 'perimeter_mean', 'area_mean', 'smoothness_mean',
+        'compactness_mean', 'concavity_mean', 'concave_points_mean', 'symmetry_mean', 'fractal_dimension_mean',
+        'radius_se', 'texture_se', 'perimeter_se', 'area_se', 'smoothness_se',
+        'compactness_se', 'concavity_se', 'concave_points_se', 'symmetry_se', 'fractal_dimension_se',
+        'radius_worst', 'texture_worst', 'perimeter_worst', 'area_worst', 'smoothness_worst',
+        'compactness_worst', 'concavity_worst', 'concave_points_worst', 'symmetry_worst', 'fractal_dimension_worst'
+      ] %}
+        <input type="number" step="any" name="{{ field }}" placeholder="{{ field.replace('_', ' ').title() }}" required><br>
+      {% endfor %}
+      <button type="submit">Predict</button>
+    </form>
+
+    <!-- Display prediction message from query string -->
+    <p id="prediction" class="prediction" style="display: none;"></p>
+  </div>
+
+  <script>
+    // Display prediction from query string
+    const urlParams = new URLSearchParams(window.location.search);
+    const msg = urlParams.get('msg');
+    if (msg) {
+      const pred = document.getElementById('prediction');
+      pred.innerText = decodeURIComponent(msg);
+      pred.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
+
